@@ -32,3 +32,10 @@ USE="-kde -qt4 ldap"
 ```
 
 ## 为单独的包声明USE标记
+  有时候用户希望声明一个作用于一个（或一些）应用程序的临时USE标记，但非作用于整个系统。此时你可以修改“/etc/portage/package.use”来达到这目的。这通常是一个单独的文件，但也可以是一个目录；查看`man portage`的到更多的信息。下面这例子假设package.use是一个文件。  
+  例如，只对mysql添加herkdb支持：
+```
+dev-db/mysql berkdb
+```
+
+  类似的，我们可以机智地为当前应用取消USE标记。例如，
