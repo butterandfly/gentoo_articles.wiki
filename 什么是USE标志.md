@@ -38,4 +38,16 @@ USE="-kde -qt4 ldap"
 dev-db/mysql berkdb
 ```
 
-  类似的，我们可以机智地为当前应用取消USE标记。例如，
+  类似的，我们可以机智地为当前应用取消USE标记。例如，关闭php内的java支持（但不影响其他包）：
+```
+dev-php/php -java
+```
+
+## 声明临时的USE标记
+  有时候用户需要为一个极短的时间段设置USE标记。声明USE变量作为环境变量，这样可以避免对“/etc/portage/make.conf”做两次修改（修改及取消修改）。记住这种设置只应用在命令的入口——从新安装或更新应用（无论是明确地，或作为系统更新的一部分）会取消由USE标记（临时）的定义而触发的修改。
+  下面这例子会临时地从USE设置中移除java来安装seamonkey：
+```
+root #USE="-java" emerge seamonkey
+```
+
+## 优先级
